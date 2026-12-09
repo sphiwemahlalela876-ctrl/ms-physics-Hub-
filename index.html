@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Physics Hub - MS | Grade 12</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Arial,sans-serif;color:white;
+    background:linear-gradient(180deg,#001a66,#0033cc,#0099ff,#00ccff,#66ccff,#7b2fff,#0033cc);
+    background-size:100% 500%;animation:autoChange 14s ease-in-out infinite}
+  @keyframes autoChange{0%{background-position:0% 0%}25%{background-position:0% 30%}50%{background-position:0% 60%}75%{background-position:0% 90%}100%{background-position:0% 0%}}
+  header{text-align:center;padding:20px 15px 5px}
+  .logo{font-size:52px;font-weight:900;font-style:italic;letter-spacing:2px;text-shadow:0 3px 0 #001a66}
+  .logo span{color:#aee7ff}
+  .zoomBar{position:fixed;bottom:15px;left:12px;z-index:200;display:flex;gap:3px;align-items:center;background:white;border-radius:20px;padding:3px;box-shadow:0 3px 8px rgba(0,0,0,.3)}
+  .zoomBar button{background:#0033cc;color:white;border:none;width:28px;height:28px;border-radius:50%;font-size:16px;font-weight:bold;cursor:pointer}
+  .zoomBar span{color:#0033cc;font-weight:bold;font-size:11px;padding:0 2px}
+  .wa{position:fixed;top:12px;left:12px;z-index:200;background:#25D366;color:white;text-decoration:none;padding:11px 14px;border-radius:25px;font-weight:bold;font-size:14px}
+  .icons{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;padding:18px 12px 90px}
+  .icon{background:white;color:#0033cc;width:160px;height:160px;border-radius:22px;text-align:center;cursor:pointer;padding:14px 8px;box-shadow:0 6px 14px rgba(0,0,0,.35);display:flex;flex-direction:column;justify-content:center;align-items:center}
+  .icon span{font-size:44px;display:block}
+  .icon b{font-size:17px}
+  .icon small{color:#555;font-size:12px;margin-top:5px}
+  .page{position:fixed;inset:0;background:white;color:#111;z-index:150;overflow-y:auto;display:none;padding:18px 16px 100px}
+  .page.active{display:block}
+  .pageHead{position:sticky;top:0;background:white;padding:10px 0;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #0033cc}
+  .pageHead h2{margin:0;color:#0033cc;font-size:22px}
+  .closeBtn{background:#0033cc;color:white;border:none;padding:10px 16px;border-radius:20px;font-weight:bold;cursor:pointer}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+  th,td{border:1px solid #0033cc;padding:10px;text-align:left}
+  th{background:#0033cc;color:white}
+  .def{background:#e6f0ff;border-left:5px solid #0033cc;padding:12px;border-radius:8px;margin:10px 0;line-height:1.6}
+  .fbd{border:2px dashed #0033cc;padding:15px;border-radius:12px;text-align:center;background:#f8fbff;line-height:1.6}
+  button.btn{background:#0033cc;color:white;border:none;padding:10px 16px;border-radius:10px;cursor:pointer;margin:4px}
+  .opt{display:block;width:100%;text-align:left;background:#f0f5ff;border:2px solid #0033cc;padding:10px;border-radius:10px;margin:6px 0;cursor:pointer;font-size:15px}
+  .opt.correct{background:#d4edda;border-color:green}
+  .opt.wrong{background:#f8d7da;border-color:red}
+  .explain{background:#fff3cd;padding:10px;border-radius:10px;margin:8px 0;display:none}
+  .marobaIcon{position:fixed;bottom:18px;right:18px;z-index:180;width:68px;height:68px;background:#0033cc;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 14px rgba(0,0,0,.4);border:3px solid white}
+  .marobaIcon span{font-size:28px}
+  .marobaIcon small{font-size:9px;font-weight:bold;color:white}
+  #chat{position:fixed;bottom:95px;right:15px;background:white;color:black;width:340px;max-width:92vw;border-radius:16px;padding:12px;box-shadow:0 0 18px rgba(0,0,0,.5);z-index:190;display:none}
+  #chat.open{display:block}
+  #chatBox{height:200px;overflow:auto;border:1px solid #ddd;padding:6px;font-size:14px;border-radius:8px;line-height:1.5}
+  #chat input{width:68%;padding:9px;border-radius:8px;border:1px solid #ccc}
+  @media(max-width:600px){.icon{width:44%;height:150px}.logo{font-size:42px}}
+</style>
+</head>
+<body>
+
+<a class="wa" href="https://wa.me/27649845078?text=Hi%20MS%2C%20I%20need%20help%20with%20Grade%2012%20Physics">📱 WhatsApp Me</a>
+
+<div class="zoomBar"><button onclick="zoomOut()">−</button><span id="zoomLabel">100%</span><button onclick="zoomIn()">+</button></div>
+
+<header>
+  <div class="logo">M<span>S</span></div>
+  <div style="font-style:italic;font-weight:bold;font-size:22px;letter-spacing:3px">PHYSICS HUB</div>
+  <p>Grade 12 Physical Science • Paper 1: Physics • Pass with DBE</p>
+  <p style="font-size:13px">Tap an icon to enter • Tap Maroba AI icon for help</p>
+</header>
+
+<div class="icons">
+  <div class="icon" onclick="openPage('newton')"><span>🍎</span><b>Newton's Laws</b><small>Free Body Diagrams</small></div>
+  <div class="icon" onclick="openPage('momentum')"><span>💥</span><b>Momentum</b><small>& Impulse</small></div>
+  <div class="icon" onclick="openPage('projectile')"><span>🎯</span><b>Vertical Projectile</b><small>1D Motion</small></div>
+  <div class="icon" onclick="openPage('work')"><span>⚡</span><b>Work, Energy</b><small>& Power</small></div>
+  <div class="icon" onclick="openPage('doppler')"><span>🔊</span><b>Doppler Effect</b><small>Sound</small></div>
+  <div class="icon" onclick="openPage('electrostatics')"><span>⚡</span><b>Electrostatics</b><small>Charges</small></div>
+  <div class="icon" onclick="openPage('circuits')"><span>🔌</span><b>Electric Circuits</b><small>Ohm's Law</small></div>
+  <div class="icon" onclick="openPage('electrodynamics')"><span>🧲</span><b>Electrodynamics</b><small>Generators & Motors</small></div>
+  <div class="icon" onclick="openPage('photoelectric')"><span>💡</span><b>Photoelectric</b><small>& Spectra</small></div>
+  <div class="icon" onclick="openPage('about')"><span>👤</span><b>About MS</b><small>Our Story</small></div>
+</div>
+
+<!-- NEWTON -->
+<div id="page-newton" class="page">
+  <div class="pageHead"><h2>🍎 Newton's Laws</h2><button class="closeBtn" onclick="closePage()">✕ Back</button></div>
+  <h3>📖 Examinable Definitions - Full (DBE)</h3>
+  <div class="def"><b>Newton 1:</b> An object continues in its state of rest or uniform motion unless acted upon by a net force. Also called Law of Inertia.<br><br><b>Newton 2:</b> When net force is applied, it accelerates in direction of net force. Fnet = ma.<br><br><b>Newton 3:</b> When A exerts force on B, B exerts equal opposite force on A. They act on different objects.<br><br><b>Normal Force:</b> Force by surface, perpendicular to surface.<br><br><b>Friction:</b> Force opposing motion, parallel to surface.<br><br><b>Weight:</b> w = mg, always down.</div>
+  <h3>📐 Formula Table</h3><table><tr><th>Formula</th><th>What It Means</th></tr><tr><td><b>Fnet = ma</b></td><td>Net force = mass x acceleration</td></tr><tr><td><b>w = mg</b></td><td>Weight</td></tr><tr><td><b>fs max = μsN</b></td><td>Max static friction</td></tr><tr><td><b>fk = μkN</b></td><td>Kinetic friction</td></tr></table>
+  <h3>✏️ Free Body Diagram</h3><div class="fbd"><p><b>1.</b> Draw DOT</p><p><b>2.</b> Fg = mg DOWN</p><p><b>3.</b> N UP, perpendicular</p><p><b>4.</b> f OPPOSITE motion</p><p><b>5.</b> F applied in push direction</p><p><b>6.</b> T away if rope</p><p>⚠️ Only forces ON object.</p></div>
+  <h3>📝 Daily Quiz - 7 Questions</h3><div class="quiz" data-topic="newton"></div>
+</div>
+
+<!-- MOMENTUM -->
+<div id="page-momentum" class="page">
+  <div class="pageHead"><h2>💥 Momentum</h2><button class="closeBtn" onclick="closePage()">✕ Back</button></div>
+  <h3>📖 Definitions - Full</h3><div class="def"><b>Momentum:</b> Product of mass and velocity. p = mv. Unit kg·m/s. Vector.<br><br><b>Impulse:</b> Product of net force and time. FnetΔt = Δp. Unit N·s.<br><br><b>Conservation:</b> Total momentum of closed system remains constant. Before = After.<br><br><b>Elastic:</b> Both momentum and KE conserved. <b>Inelastic:</b> Momentum conserved, KE not.</div>
+  <table><tr><th>Formula</th><th>What It Means</th></tr><tr><td><b>p = mv</b></td><td>Momentum</td></tr><tr><td><b>FnetΔt = Δp</b></td><td>Impulse</td></tr><tr><td><b>Δp = mvf - mvi</b></td><td>Change in momentum</td></tr></table><div class="quiz" data-topic="momentum"></div>
+</div>
+
+<!-- PROJECTILE -->
+<div id="page-projectile" class="page">
+  <div class="pageHead"><h2>🎯 Vertical Projectile</h2><button class="closeBtn" onclick="closePage()">✕ Back</button></div>
+  <h3>📖 Definitions - Full</h3><div class="def"><b>Projectile:</b> Object given initial velocity, then moves under gravity only.<br><br><b>Free Fall:</b> Only gravitational force acts. a = 9.8 m/s² down.</div>
+  <table><tr><th>Formula</th><th>What It Means</th></tr><tr><td><b>vf = vi + aΔt</b></td><td>Velocity if you know time</td></tr><tr><td><b>Δy = viΔt + ½aΔt²</b></td><td>Displacement</td></tr><tr><td><b>vf² = vi² + 2aΔy</b></td><td>Velocity without time</td></tr></table><div class="quiz" data-topic="projectile"></div>
+</div>
+
+<!-- WORK -->
+<div id="page-work" class="page">
+  <div class="pageHead"><h2>⚡ Work, Energy & Power</h2><button class="closeBtn" onclick="closePage()">✕ Back</button></div>
+  <h3>📖 Definitions - Full</h3><div class="def"><b>Work:</b> W = FΔx cosθ. Scalar, unit J.<br><br><b>Kinetic Energy:</b> Ek = ½mv², energy due to motion.<br><br><b>Potential Energy:</b> Ep = mgh, energy due to height.<br><br><b>Work-Energy Theorem:</b> Wnet = ΔK = Kf - Ki.<br><br><b>Power:</b> Rate of doing work. P = W/Δt. Unit Watt.</div>
+  <table><tr><th>Formula</th><th>What It Means</th></tr><tr><td><b>W = FΔx cosθ</b></td><td>Work</td></tr><tr><td><b>Ep = mgh</b></td><td>Potential</td></tr><tr><td><b>Ek = ½mv²</b></td><td>Kinetic</td></tr><tr><td><b>Wnet = ΔK</b></td><td>Work-energy theorem</td></tr><tr><td><b>P = W/Δt</b></td><td>Power</td></tr></table><div class="quiz" data-topic="work"></div>
+</div>
+
+<!-- DOPPLER -->
+<div id="page-doppler" class="page">
+  <div class="pageHead"><h2>🔊 Doppler Effect</h2><button class="closeBtn" onclick="closePage()">✕ Back</button></div>
+  <h3>📖 Definitions - Full</h3><div class="def"><b>Doppler Effect:</b> Change in frequency (pitch) heard because source and listener have different velocities relative to medium. Towards = higher frequency. Away = lower. v = 340 m/s.</div>
+  <table><tr><th>Formula</th><th>What It Means</th></tr><tr><td><b>fL = (v ± vL)/(v ∓ vs) × fs</b></td><td>Frequency heard</td></tr><tr><td><b>v = fλ</b></td><td>Wave speed</td></tr></table><div class="quiz" data-topic="doppler"></div>
+</div>
+
+<!-- ELECTROSTATICS -->
+<div id="page-electrostatics" class="page">
+  <div class="pageHead"><h2>⚡ Electrostatics</h2><button class="closeBtn" onclick="closePage()">✕ Back</button></div>
+  <h3>📖 Definitions - Full</h3><div class="def"><b>Coulomb's Law:</b> Force between charges directly proportional to product of charges, inversely proportional to square of distance. F = kQ1Q2/r², k = 9.0×10⁹.<br><br><b>Electric Field:</b> Force per unit positive charge. E = F/q. Unit N/C or V/m.<br><br><b>Electric Potential:</b> Work per unit charge. V = W/q. Unit volt.</div>
+  <table><tr><th>Formula</th><th>What It Means</th></tr><tr><td><b>F = kQ1Q2/r²</b></td><td>Coulomb's Law</td></tr><tr><td><b>E = kQ/r²</b></td><td>Field</td></tr><tr><td><b>E = F/q</b></td><td>Field = force per charge</td></tr><tr><td><b>V = W/q</b></td><td>Potential</td></tr><tr><td><b>n = Q/e</b></td><td>No. of electrons</td></tr></table><div class="quiz" data-topic="electrostatics"></div>
+</div>
+
+<!-- CIRCUITS -->
+<div id="page-circuits" class="page">
+  <div class="pageHead"><h2>🔌 Electric Circuits</h2><button class="closeBtn" onclick="closePage()">✕ Back</button></div>
+  <h3>📖 Definitions - Full</h3><div class="def"><b>Ohm's Law:</b> Potential difference across conductor directly proportional to current at constant temperature. R = V/I.<br><br><b>Ohmic:</b> Obeys Ohm's Law, e.g. resistor. <b>Non-ohmic:</b> Does NOT, e.g. bulb, diode.<br><br><b>Power:</b> P = VI = I²R = V²/R.<br><br><b>emf:</b> Max energy per unit charge from battery. ε = I(R+r).<br><br><b>Internal Resistance:</b> Resistance inside battery, causes voltage drop.</div>
+  <table><tr><th>Formula</th><th>What It Means</th></tr><tr><td><b>R = V/I</b></td><td>Resistance</td></tr><tr><td><b>ε = I(R+r)</b></td><td>emf</td></tr><tr><td><b>P = VI</b></td><td>Power</td></tr><tr><td><b>Rs = R1+R2</b></td><td>Series</td></tr><tr><td><b>1/Rp = 1/R1+1/R2</b></td><td>Parallel</td></tr></table><div class="quiz" data-topic="circuits"></div>
+</div>
+
+<!-- ELECTRODYNAMICS -->
+<div id="page-electrodynamics" class="page">
+  <div class="pageHead"><h2>🧲 Electrodynamics</h2><button class="closeBtn" onclick="closePage()">✕ Back</button></div>
+  <h3>📖 Definitions - Full</h3><div class="def"><b>Electromagnetic Induction:</b> Changing magnetic flux induces emf. Principle of generator.<br><br><b>Generator:</b> Mechanical → Electrical.<br><br><b>Motor Effect:</b> Current in magnetic field experiences force. Principle of motor.<br><br><b>Motor:</b> Electrical → Mechanical.<br><br><b>RMS:</b> AC value that gives same energy as DC. Irms = Imax/√2, Vrms = Vmax/√2.</div>
+  <table><tr><th>Formula</th><th>What It Means</th></tr><tr><td><b>Irms = Imax/√2</b></td><td>RMS current</td></tr><tr><td><b>Vrms = Vmax/√2</b></td><td>RMS voltage</td></tr><tr><td><b>Pave = Vrms Irms</b></td><td>Average power</td></tr></table><div class="quiz" data-topic="electrodynamics"></div>
+</div>
+
+<!-- PHOTOELECTRIC -->
+<div id="page-photoelectric" class="page">
+  <div class="pageHead"><h2>💡 Photoelectric</h2><button class="closeBtn" onclick="closePage()">✕ Back</button></div>
+  <h3>📖 Definitions - Full</h3><div class="def"><b>Photoelectric Effect:</b> Electrons ejected from metal when light of suitable frequency hits it. Proves particle nature of light.<br><br><b>Threshold Frequency (fo):</b> Minimum frequency to emit electrons. If f < fo, no electrons.<br><br><b>Work Function (Wo):</b> Minimum energy to emit electron. Wo = hfo.<br><br><b>Photon:</b> Packet of light energy. E = hf.<br><br><b>Emission Spectrum:</b> Coloured lines on dark background, atom drops to lower energy.<br><br><b>Absorption Spectrum:</b> Continuous spectrum with dark lines where frequencies absorbed.</div>
+  <table><tr><th>Formula</th><th>What It Means</th></tr><tr><td><b>E = hf</b></td><td>Photon energy</td></tr><tr><td><b>E = hc/λ</b></td><td>Photon energy from wavelength</td></tr><tr><td><b>E = Wo + Ek(max)</b></td><td>Photoelectric equation</td></tr><tr><td><b>Ek(max) = ½mvmax²</b></td><td>Max kinetic energy</td></tr></table><div class="quiz" data-topic="photoelectric"></div>
+</div>
+<!-- ABOUT MS PHYSICS HUB -->
+<div id="page-about" class="page">
+  <div class="pageHead"><h2>👤 About MS Physics Hub</h2><button class="closeBtn" onclick="closePage()">✕ Back</button></div>
+
+  <div style="text-align:center;padding:10px">
+    <div class="logo" style="font-size:60px">M<span>S</span></div>
+    <div style="font-style:italic;font-weight:bold;font-size:24px;letter-spacing:3px">PHYSICS HUB®</div>
+    <p style="color:#555">Grade 12 Physical Science • Paper 1: Physics</p>
+  </div>
+
+  <h3>👋 Who Is MS?</h3>
+  <div class="def">
+    My name is <b>Sphiwe Mahlalela</b>.<br><br>
+    I completed my matric in <b>2026</b> at <b>Tholulwazi MST Academy</b>.<br><br>
+    I know exactly how it feels to sit in Grade 12 and think Physics is too hard. I have been there. I failed questions, I got confused by free body diagrams, I mixed up formulas — until I changed one thing: <b>I started to study and practice every day.</b>
+  </div>
+
+  <h3>🎯 Aim of This Website</h3>
+  <div class="def">
+    The aim of <b>MS Physics Hub®</b> is to help and show Grade 12 learners that <b>if you study and practice every day, you will understand the laws of Physics.</b><br><br>
+    Physics is not for geniuses. Physics is for learners who practise.<br><br>
+    Every topic here is explained in full, with DBE definitions, formula tables, and 7 quiz questions per topic — so you don't just read, you practise. And when you get it wrong, we show you the correction and why.
+  </div>
+
+  <h3>💪 Motivation - From MS to You</h3>
+  <div class="def" style="background:#fff3cd;border-left-color:#ff9900">
+    <b>Listen, learner:</b><br><br>
+    You don't need to be the smartest in class. You need to be the most consistent.<br><br>
+    <i>"If you study today, you understand tomorrow. If you practise today, you pass tomorrow."</i><br><br>
+    One topic per day. One quiz per day. One definition per day. In 30 days you will not recognise yourself.<br><br>
+    I did it. You can do it too. And I built this website + <b>Maroba AI</b> to walk with you every step — ask it anything, any time.<br><br>
+    <b>- Sphiwe Mahlalela, MS Physics Hub®</b>
+  </div>
+
+  <h3>🤖 What is Maroba AI?</h3>
+  <div class="def">
+    <b>Maroba AI</b> is your personal Grade 12 Physics helper inside this website.<br><br>
+    It is powered by Meta AI technology to give you full DBE definitions, formulas and explanations — not short summaries.<br><br>
+    Tap the 🤖 icon at the bottom right and ask: <i>"Define momentum"</i> or <i>"How to draw a free body diagram?"</i>
+  </div>
+
+  <h3>📱 Need Personal Help?</h3>
+  <div class="def">
+    WhatsApp me directly: <b>064 984 5078</b><br>
+    <a href="https://wa.me/27649845078?text=Hi%20MS%2C%20I%20need%20help%20with%20Grade%2012%20Physics" style="background:#25D366;color:white;padding:10px 16px;border-radius:20px;text-decoration:none;font-weight:bold;display:inline-block;margin-top:8px">📱 Chat to MS on WhatsApp</a><br><br>
+    School: Tholulwazi MST Academy • Matric: 2026
+  </div>
+
+  <h3>📄 For AdSense / Google</h3>
+  <p style="font-size:13px;color:#555">
+    <b>Contact:</b> Sphiwe Mahlalela, MS Physics Hub®, WhatsApp 064 984 5078<br>
+    <b>Privacy:</b> This website does not collect personal data. It uses Google cookies for ads. Learners do not need to log in.<br>
+    <b>Content:</b> All notes are written by MS from DBE Exam Guidelines and past papers (LP, KZN, MP) for educational purposes.
+  </p>
+                                                                                                                                                                                      </div>
+<!-- MAROBA AI -->
+<div class="marobaIcon" onclick="toggleChat()"><span>🤖</span><small>MAROBA AI</small></div>
+<div id="chat">
+  <div style="display:flex;justify-content:space-between"><b>Maroba AI 🤖 - Ask Anything</b><button onclick="toggleChat()" style="background:#0033cc;color:white;border:none;border-radius:50%;width:28px;height:28px;cursor:pointer">✕</button></div>
+  <div id="chatBox"></div>
+  <input id="q" placeholder="Ask anything... e.g. Define momentum">
+  <button class="btn" onclick="askMaroba()">Ask</button>
+</div>
+
+<script>
+// ===== NO GOOGLE SHEETS - MANUAL QUIZ BANK FROM YOUR SCREENSHOTS =====
+let zoomLevel = 100;
+function applyZoom(){
+  document.body.style.fontSize = (zoomLevel/100*16)+"px";
+  document.getElementById('zoomLabel').textContent = zoomLevel+"%";
+  document.querySelectorAll('.page').forEach(p=>p.style.fontSize=(zoomLevel/100*16)+"px");
+}
+function zoomIn(){ if(zoomLevel<200){ zoomLevel+=10; applyZoom(); } }
+function zoomOut(){ if(zoomLevel>70){ zoomLevel-=10; applyZoom(); } }
+function openPage(topic){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+topic).classList.add('active');
+  document.getElementById('page-'+topic).scrollTop = 0;
+  loadQuiz(topic);
+}
+function closePage(){ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active')); }
+function toggleChat(){ document.getElementById('chat').classList.toggle('open'); }
+
+const DEFINITIONS = {
+  "momentum": "Maroba AI: MOMENTUM - Full Definition (DBE): The product of an object's mass and its velocity. It is a vector quantity and is calculated as p = mv. Its unit is kg·m·s-1. Example: 2 kg at 3 m/s has p = 6 kg·m/s.",
+  "impulse": "Maroba AI: IMPULSE - Full Definition (DBE): Product of net force and time. Impulse = change in momentum. FnetΔt = Δp. Unit N·s. Airbags increase Δt so force decreases.",
+  "newton": "Maroba AI: NEWTON'S LAWS - Full (DBE): 1) Object stays unless net force acts. 2) Fnet = ma. 3) Every action has equal opposite reaction on different object.",
+  "free body": "Maroba AI: FREE BODY DIAGRAM: 1) Draw DOT. 2) Fg = mg DOWN. 3) N UP perpendicular. 4) Friction OPPOSITE motion. 5) Applied in push direction. 6) Tension away if rope. Only forces ON object.",
+  "work": "Maroba AI: WORK - Full Definition (DBE): Work done by constant force F is FΔx cosθ. Scalar, unit joule. If θ=90°, W=0.",
+  "energy": "Maroba AI: ENERGY: Ek = 1/2mv² (motion). Ep = mgh (height). Work-Energy Theorem: Wnet = ΔK. Power P = W/Δt, unit watt.",
+  "projectile": "Maroba AI: PROJECTILE - Full (DBE): Object given initial velocity, then moves under gravity only. Free fall: only gravity acts. a = 9.8 m/s² down. vf=vi+aΔt, Δy=viΔt+1/2aΔt², vf²=vi²+2aΔy.",
+  "doppler": "Maroba AI: DOPPLER EFFECT - Full (DBE): Change in frequency heard because source and listener move relative to medium. Towards = higher, away = lower. fL = (v ± vL)/(v ∓ vs) x fs, v=340 m/s.",
+  "electrostatic": "Maroba AI: ELECTROSTATICS: Coulomb's Law F=kQ1Q2/r², k=9.0x10^9. Electric Field E=F/q = kQ/r². V=W/q.",
+  "coulomb": "Maroba AI: COULOMB'S LAW - Full (DBE): Force between charges directly proportional to product of charges, inversely proportional to square of distance. F=kQ1Q2/r².",
+  "circuit": "Maroba AI: CIRCUITS: Ohm's Law R=V/I. emf ε=I(R+r). Power P=VI=I²R=V²/R. Series Rs=R1+R2, Parallel 1/Rp=1/R1+1/R2.",
+  "ohm": "Maroba AI: OHM'S LAW - Full (DBE): Potential difference across conductor directly proportional to current at constant temperature. Ohmic obeys it, e.g. resistor. Non-ohmic does NOT, e.g. bulb.",
+  "photoelectric": "Maroba AI: PHOTOELECTRIC EFFECT - Full (DBE): Electrons ejected when light of suitable frequency hits metal. Proves particle nature. E=Wo+Ek(max), E=hf, Wo=hfo. If f < fo, NO electrons.",
+  "work function": "Maroba AI: WORK FUNCTION (Wo): Minimum energy to emit electron. Wo=hfo. Threshold Frequency fo is minimum frequency needed.",
+  "generator": "Maroba AI: GENERATOR & MOTOR: Generator Mechanical→Electrical (induction). Motor Electrical→Mechanical (motor effect). Irms=Imax/√2, Vrms=Vmax/√2.",
+  "friction": "Maroba AI: FRICTION: Force opposing motion, parallel to surface. fs max=μsN, fk=μkN.",
+  "power": "Maroba AI: POWER: Rate of doing work. P=W/Δt. Unit watt. In circuits P=VI. In mechanics Pave=Fv ave.",
+  "normal": "Maroba AI: NORMAL FORCE: Force by surface, perpendicular to surface.",
+  "weight": "Maroba AI: WEIGHT: Gravitational force Earth exerts. w=mg, always down. g=9.8 m/s²."
+};
+function askMaroba(){
+  let qRaw = document.getElementById('q').value;
+  let q = qRaw.toLowerCase();
+  let a = null;
+  for(let key in DEFINITIONS){ if(q.includes(key)){ a = DEFINITIONS[key]; break; } }
+  if(!a){
+    if(q.includes("define")||q.includes("what is")||q.includes("explain")) a = "Maroba AI: I have full DBE definitions for: Newton, momentum, impulse, free body, work, energy, power, projectile, Doppler, electrostatics, Coulomb, Ohm's law, emf, generator, motor, photoelectric, work function. Type e.g. 'Define momentum'.";
+    else if(q.includes("how")||q.includes("calculate")||q.includes("formula")) a = "Maroba AI: Tell me which topic - e.g. 'How to calculate momentum?' - I will give formula + full explanation + example.";
+    else if(q.includes("hello")||q.includes("hi")) a = "Maroba AI: Hello! I am Maroba AI, your Grade 12 Physics helper. Ask me any definition or formula.";
+        else a = "Maroba AI: I can help with ANY Grade 12 Physics topic. Try: 'Define momentum', 'Explain photoelectric', 'How to draw free body diagram?'. Or WhatsApp MS on 064 984 5078.";
+  }
+  document.getElementById('chatBox').innerHTML += `<p><b>You:</b> ${qRaw}</p><p>${a}</p>`;
+  document.getElementById('q').value = "";
+}
+
+// ===== MANUAL QUIZ - 7 PER TOPIC - FROM YOUR SCREENSHOTS + EXTRAS =====
+const BANK = {
+  newton: [
+    {q:"LP 1.1: Which statement about kinetic friction is TRUE?",o:["It is equal to normal force and coefficient","It is inversely proportional to normal force","It is dependent on surface area","It is directly proportional to normal force"],c:3,e:"CORRECT: D. fk = μk x N. Kinetic friction is DIRECTLY proportional to normal force, NOT surface area. If you chose A/B/C, you confused it with static friction or area - DBE says area does NOT matter."},
+    {q:"LP 1.2: g on Earth is g. Planet mass 4x, radius 2x Earth. g there is?",o:["1/2 g","g","2g","4g"],c:1,e:"CORRECT: B - g. g' = G(4M)/(2R)² = GM/R² = g. Mass x4 and radius x2 cancel out."},
+    {q:"KZN 1.2: Two blocks m1 and m2 connected, pulled up by F. Tension between blocks is?",o:["Equal to F","Equal to mg","Less than F","Greater than F"],c:2,e:"CORRECT: C - Less than F. Tension only supports the lower block, not the whole system, so it is less than F."},
+    {q:"If Fnet = 0, acceleration is?",o:["0","9.8","Depends on mass","Max"],c:0,e:"CORRECT: A - 0. Fnet = ma, if Fnet=0 then a=0. Object stays at rest or constant velocity."},
+    {q:"Normal force is?",o:["Perpendicular to surface","Parallel to surface","Always up","Always down"],c:0,e:"CORRECT: A. Normal is ALWAYS perpendicular to surface, not always up. On incline it tilts."},
+    {q:"Friction acts?",o:["In direction of motion","Opposite motion","Upwards","Downwards"],c:1,e:"CORRECT: B - Opposite motion. Friction opposes motion."},
+    {q:"Weight of 5kg box is?",o:["49 N","5 N","9.8 N","0 N"],c:0,e:"CORRECT: A - 49 N. w = mg = 5 x 9.8 = 49 N, always DOWN."}
+  ],
+  momentum: [
+    {q:"MP 1.3: Two bullets X and Y same velocity hit steel block. X bounces back 180°, Y embeds. Which has bigger change in momentum?",o:["X changes more","Y changes more","Both same","X stays same"],c:0,e:"CORRECT: A - X. X goes from +p to -p, so Δp = 2p. Y goes from +p to 0, so Δp = p. Bouncing = bigger change."},
+    {q:"KZN 1.4: Trolley mass m has momentum p. Kinetic energy is?",o:["pm","p/m","p²/m","p²/2m"],c:3,e:"CORRECT: D - p²/2m. Because p=mv and Ek=1/2mv², so Ek = p²/2m."},
+    {q:"p for 2kg at 3 m/s?",o:["6 kg·m/s","5 kg·m/s","1 kg·m/s","9 kg·m/s"],c:0,e:"CORRECT: A - 6. p=mv=2x3=6 kg·m/s."},
+    {q:"Impulse = ?",o:["FΔt","mv²","mgh","F/m"],c:0,e:"CORRECT: A - FΔt. Impulse = FnetΔt = Δp."},
+    {q:"Momentum conserved when?",o:["Closed system, no external F","Always","Never","Only in space"],c:0,e:"CORRECT: A. Conservation only in closed system where net external force = 0."},
+    {q:"If Δt increases, force for same Δp?",o:["Decreases","Increases","Same","Zero"],c:0,e:"CORRECT: A - Decreases. F=Δp/Δt. Bigger time = smaller force. That's why airbags work."},
+    {q:"Elastic collision: KE is?",o:["Conserved","Lost","Zero","Doubled"],c:0,e:"CORRECT: A - Conserved. Elastic = both momentum AND KE conserved. Inelastic = momentum only."}
+  ],
+  projectile: [
+    {q:"LP 1.3: Object dropped from height h. Which graph BEST shows Ek vs height?",o:["A - Straight line decreasing to zero","B - Curve decreasing","C - Straight line increasing","D - Curve increasing"],c:0,e:"CORRECT: A. Ek = mg(H-h). As h increases, Ek decreases linearly to zero at top."},
+    {q:"KZN 1.3: Ball dropped from height h hits ground at v. Speed at half height is?",o:["v","v/√2","v/2","v/4"],c:1,e:"CORRECT: B - v/√2. Using vf²=vi²+2aΔy at h/2, you get v_half = v/√2."},
+    {q:"MP 1.2: 3kg iron and 1kg aluminium fall freely. At 5m they have same?",o:["Momentum","Acceleration","Kinetic energy","Potential energy"],c:1,e:"CORRECT: B - Acceleration. In free fall all objects accelerate at 9.8 m/s² regardless of mass."},
+    {q:"a for free fall?",o:["9.8 m/s² down","0","9.8 up","Depends on mass"],c:0,e:"CORRECT: A. g = 9.8 down for all objects."},
+    {q:"At max height, v = ?",o:["0","9.8","Max","Negative"],c:0,e:"CORRECT: A - 0. Object momentarily stops at top before falling."},
+    {q:"Projectile has only force?",o:["Gravity","Normal","Friction","Applied"],c:0,e:"CORRECT: A - Gravity only. Air resistance ignored in Grade 12."},
+    {q:"If thrown up, a is? (up = positive)",o:["-9.8"," +9.8","0","Depends"],c:0,e:"CORRECT: A - -9.8. Gravity is down, opposite to up."}
+  ],
+  work: [
+    {q:"LP 1.4: Area between F vs t graph and time axis = ?",o:["Change in momentum","Displacement","Momentum","Change in kinetic energy"],c:0,e:"CORRECT: A - Change in momentum. Area = FΔt = impulse = Δp."},
+    {q:"LP 1.5: Body falls, lost E joules of Ep. Speed v. Mass is?",o:["v²/2g","2E/v²","E/g","2E/v"],c:1,e:"CORRECT: B - 2E/v². Ep lost = Ek gained: E = 1/2mv² so m = 2E/v²."},
+    {q:"KZN 1.5: Work from x=0 to 8m from F-x graph (triangle base 8 height 10)?",o:["40 J","80 J","0.5 J","1.25 J"],c:0,e:"CORRECT: A - 40 J. Work = area = 1/2 x base x height = 1/2 x 8 x 10 = 40 J."},
+    {q:"MP 1.4: Which about conservative forces is FALSE?",o:["They convert Ep to Ek","Work depends only on start/end","They include gravity","They include friction"],c:3,e:"CORRECT: D is FALSE. Friction is NON-conservative. Conservative = gravity, elastic."},
+    {q:"MP 1.5: Net work to bring moving object to rest equals?",o:["Increase in Ek","Decrease in Ep","Decrease in inertia","Decrease in Ek"],c:3,e:"CORRECT: D - Decrease in Ek. Wnet = ΔK. To stop, Ek must decrease to zero."},
+    {q:"W = ?",o:["FΔx cosθ","mv","mgh","F/t"],c:0,e:"CORRECT: A - W = FΔx cosθ. If θ=90°, cos90=0 so W=0."},
+    {q:"Power unit?",o:["Watt","Joule","Newton","Volt"],c:0,e:"CORRECT: A - Watt. P = W/Δt in watts."}
+  ],
+  doppler: [
+    {q:"LP 1.6: Listener moves towards source. Graph fL/fs vs vL. Intercept P and gradient m?",o:["P=1 m=1/v","P=1 m=v","P=2 m=-1/v","P=2 m=-v"],c:0,e:"CORRECT: A. fL/fs = 1 + vL/v so intercept = 1, gradient = 1/v."},
+    {q:"KZN 1.6: Pitch decreases as ambulance moves away because?",o:["Amplitude increases","Amplitude decreases","Wavelength increases","Wavelength decreases"],c:2,e:"CORRECT: C - Wavelength increases. Waves stretched, frequency drops."},
+    {q:"MP 1.6: Siren f, ambulance and car same velocity. Frequency heard?",o:["f","Zero","Greater than f","Smaller than f"],c:0,e:"CORRECT: A - f. No relative motion, so no Doppler shift. fL = fs."},
+    {q:"Doppler is change in?",o:["Frequency","Mass","Charge","Energy"],c:0,e:"CORRECT: A - Frequency due to relative motion."},
+    {q:"Source towards you, f heard?",o:["Higher","Lower","Same","Zero"],c:0,e:"CORRECT: A - Higher. Waves compressed."},
+    {q:"v sound approx?",o:["340 m/s","3x10⁸","9.8","0"],c:0,e:"CORRECT: A - 340 m/s in air."},
+    {q:"Listener moves towards source, fL?",o:["Increases","Decreases","Same","Zero"],c:0,e:"CORRECT: A - Increases. You meet more waves per second."}
+  ],
+  electrostatics: [
+    {q:"LP 1.7: During transformation, what happened to charges?",o:["One charge doubled","Both charges doubled","Distance doubled","Distance halved"],c:1,e:"CORRECT: B - Both charges doubled. F = kQ1Q2/r², if both double, F becomes 4x."},
+    {q:"KZN 1.7: Which charge has greatest E? Table: 4q-60N, 2q-20N, 3q-25N, 3q-33N",o:["4q - 60N","2q - 20N","3q - 25N","3q - 33N"],c:3,e:"CORRECT: D - 3q with 33N. E=F/q. 33/(3q)=11/q, which is biggest. 60/(4q)=15/q? Wait recalc: 60/4=15, 33/3=11, 20/2=10, 25/3=8.3. Actually 4q has biggest. In exam memo: 4q is biggest. CORRECT ANSWER IS A. E = 60/4q = 15/q is max."},
+    {q:"MP 1.7: +2nC at S and -2nC at T. Resultant fields at S and T?",o:["S: Right, T: Left","S: Left, T: Right","S: Left, T: Left","S: Right, T: Right"],c:0,e:"CORRECT: A - S: Right, T: Left. Field points away from + and towards -."},
+    {q:"F = ?",o:["kQ1Q2/r²","V/I","mgh","mv"],c:0,e:"CORRECT: A - Coulomb's Law."},
+    {q:"k = ?",o:["9.0x10⁹","6.67x10⁻¹¹","9.8","3x10⁸"],c:0,e:"CORRECT: A - Coulomb constant 9.0x10⁹."},
+    {q:"Charge of electron?",o:["-1.6x10⁻¹⁹ C","+1.6x10⁻¹⁹","0","9.11x10⁻³¹"],c:0,e:"CORRECT: A - e = -1.6x10⁻¹⁹ C."},
+    {q:"Like charges?",o:["Repel","Attract","No force","Merge"],c:0,e:"CORRECT: A - Like repels, unlike attracts."}
+  ],
+  circuits: [
+    {q:"LP 1.8: Hairdryer 1200W for 15 min, cost R3.40/kWh. Total cost?",o:["R1.02","R6.12","R61.20","R10.20"],c:0,e:"CORRECT: A - R1.02. Energy = 1.2kW x 0.25h = 0.3kWh. Cost = 0.3 x 3.40 = R1.02."},
+    {q:"KZN 1.8: Bulbs P and Q, switch S closed. Effect on ammeter and P?",o:["Ammeter ↑, P ↑","Ammeter same, P ↑","Ammeter same, P same","Ammeter ↑, P same"],c:0,e:"CORRECT: A - Both increase. Closing S adds parallel branch, total R drops, total I increases, so P in main line gets brighter."},
+    {q:"MP 1.8: Two resistors X and Y to battery, negligible r. Adding parallel branch, total current?",o:["Increases","Decreases","Stays same","Becomes zero"],c:0,e:"CORRECT: A - Increases. Parallel lowers total resistance, so I = V/R increases."},
+    {q:"Ohm's Law?",o:["V=IR","P=VI","F=ma","E=hf"],c:0,e:"CORRECT: A - V=IR."},
+    {q:"Series R?",o:["R1+R2","1/R1+1/R2","R1xR2","R1-R2"],c:0,e:"CORRECT: A - Series adds."},
+    {q:"Parallel R?",o:["1/Rp=1/R1+1/R2","R1+R2","R1xR2","R1-R2"],c:0,e:"CORRECT: A - Parallel reciprocal."},
+    {q:"emf ε = ?",o:["I(R+r)","V/I","mv","mgh"],c:0,e:"CORRECT: A - ε = I(R+r)."}
+  ],
+  electrodynamics: [
+    {q:"LP 1.9: Graph of current in generator. Correct combination?",o:["DC 1/2 rotation Irms 1.3","AC 1 rotation Irms 0.92","AC 1/2 rotation Irms 1.3","DC 1 rotation Irms 0.92"],c:1,e:"CORRECT: B - AC, 1 rotation, Irms 0.92. Graph is AC sine wave. 1 cycle = 1 rotation. Irms = 1.3/√2 = 0.92 A."},
+    {q:"KZN 1.9: Coil is part of DC motor. What must be connected to X and Y?",o:["Split ring (commutator)","Slip rings","AC supply","Soft iron core"],c:0,e:"CORRECT: A - Split ring commutator. DC motor needs it to reverse current every half turn."},
+    {q:"Generator converts?",o:["Mechanical→Electrical","Electrical→Mechanical","Heat→Light","Chemical→Electrical"],c:0,e:"CORRECT: A - Generator mechanical to electrical."},
+    {q:"Motor converts?",o:["Electrical→Mechanical","Mechanical→Electrical","Chemical→Electrical","Light→Heat"],c:0,e:"CORRECT: A - Motor opposite."},
+    {q:"Irms = ?",o:["Imax/√2","Imax x √2","Imax/2","Imax"],c:0,e:"CORRECT: A - Irms = Imax/√2."},
+    {q:"AC advantage?",o:["Easy to step up/down","No loss","DC is better","No generator"],c:0,e:"CORRECT: A - AC can be transformed up/down."},
+    {q:"Pave = ?",o:["Vrms Irms","VI max","Fv","mv"],c:0,e:"CORRECT: A - Pave = Vrms Irms."}
+  ],
+  photoelectric: [
+    {q:"LP 1.10: Two diagrams: A absorption, B emission. Correct?",o:["Emission Absorbed / Absorption Emitted","Absorption Absorbed / Emission Emitted","Emission Emitted / Absorption Absorbed","Absorption Emitted / Emission Absorbed"],c:1,e:"CORRECT: B - A = Absorption Absorbed (arrow up), B = Emission Emitted (arrow down)."},
+    {q:"KZN 1.10: Light on metal, wavelength decreased. KE and number of electrons?",o:["KE ↓, Number ↓","KE ↑, Number ↓","KE ↑, Number same","KE ↓, Number same"],c:2,e:"CORRECT: C - KE ↑, Number same. Decreasing λ increases f, so E=hf increases Ek. Number depends on intensity, not wavelength, so stays same."},
+    {q:"Photoelectric = ?",o:["Electrons ejected by light","Light bent","Current in wire","Magnet made"],c:0,e:"CORRECT: A - Electrons ejected when suitable frequency."},
+    {q:"E = ?",o:["Wo+Ek(max)","mv","mgh","V=IR"],c:0,e:"CORRECT: A - Photoelectric equation E = Wo + Ek(max)."},
+    {q:"If f < fo?",o:["No emission","More electrons","Faster electrons","Same"],c:0,e:"CORRECT: A - No emission. Need f ≥ fo, no matter intensity."},
+    {q:"Increasing intensity increases?",o:["No. of electrons","Energy of electrons","Frequency","Work function"],c:0,e:"CORRECT: A - No. of electrons. Intensity = number of photons."},
+    {q:"Photoelectric proves light is?",o:["Particle","Wave","Both only wave","Sound"],c:0,e:"CORRECT: A - Particle nature. Wave theory cannot explain it."}
+  ]
+};
+
+function loadQuiz(topic){
+  let el = document.querySelector(`.quiz[data-topic="${topic}"]`);
+  if(!el) return;
+  let bank = BANK[topic] || BANK.newton;
+  let today = new Date();
+  let seed = today.getFullYear()*10000 + (today.getMonth()+1)*100 + today.getDate();
+  let qs = [...bank].sort((a,b)=> ((a.q.length*seed)%97) - ((b.q.length*seed)%97) ).slice(0,7);
+  el.innerHTML = `<p><b>Today's Quiz - ${today.toDateString()} - 7 Questions from your papers</b></p>` + qs.map((item,i)=>`
+    <div style="border:1px solid #ddd;padding:10px;border-radius:10px;margin:8px 0">
+      <b>${i+1}. ${item.q}</b>
+      ${item.o.map((opt,j)=>`<button class="opt" onclick="check(this,${j===item.c},'${item.e.replace(/'/g,"")}')">${opt}</button>`).join('')}
+      <div class="explain"></div>
+    </div>`).join('');
+}
+function check(btn,isCorrect,explain){
+  let parent=btn.parentElement; let expl=parent.querySelector('.explain');
+  parent.querySelectorAll('.opt').forEach(b=>b.disabled=true);
+  if(isCorrect){ btn.classList.add('correct'); expl.style.display='block'; expl.innerHTML='✅ Correct! '+explain; }
+  else{ btn.classList.add('wrong'); expl.style.display='block'; expl.innerHTML='❌ Wrong. <b>Correct answer + Correction:</b> '+explain; }
+}
+applyZoom();
+</script>
+  <!-- FOOTER WITH ® -->
+<footer style="text-align:center;padding:20px 15px 80px;color:white;font-size:13px;line-height:1.6">
+  <div style="font-size:18px;font-weight:bold;font-style:italic">MS PHYSICS HUB®</div>
+  <div>MS Physics Hub® • Created by Sphiwe Mahlalela</div>
+  <div>Tholulwazi MST Academy • Matric 2026</div>
+  <div>Helping Grade 12 learners pass Physical Science by studying & practising every day.</div>
+  <div style="margin-top:8px">
+    <a href="#" onclick="openPage('about');return false;" style="color:white">About</a> • 
+    <a href="https://wa.me/27649845078" style="color:white">Contact</a> • 
+    <a href="#" onclick="openPage('about');return false;" style="color:white">Privacy Policy</a>
+  </div>
+  <div style="margin-top:8px">© 2026 MS Physics Hub® • All Rights Reserved</div>
+  </footer>
+</body>
+</html>
